@@ -1,7 +1,7 @@
 {
-  "name": "GOLD INFO DRAGON",
+  "name": "GOLD DRAGON INFO",
   "short_name": "GOLD DRAGON",
-  "description": "Information about GOLD DRAGON",
+  "description": "Official information about GOLD DRAGON, its story, projects and vision",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#090909",
