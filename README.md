@@ -1,5 +1,7 @@
 # GOLD DRAGON INFO
 
+Official website title and public-facing site name: **GOLD DRAGON INFO**. The organization introduced by the website is **GOLD DRAGON**.
+
 Official informational website introducing **GOLD DRAGON**.
 
 ## About
