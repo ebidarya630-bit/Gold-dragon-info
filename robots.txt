@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ebidarya630-bit.github.io/Gold-info-dragon/sitemap.xml
+Sitemap: https://ebidarya630-bit.github.io/Gold-dragon-info/sitemap.xml
