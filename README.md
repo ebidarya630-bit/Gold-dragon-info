@@ -1,4 +1,4 @@
-# GOLD INFO DRAGON
+# GOLD DRAGON INFO
 
 Official informational website introducing **GOLD DRAGON**.
 
