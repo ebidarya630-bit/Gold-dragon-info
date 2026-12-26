@@ -430,7 +430,7 @@
     </div>
   </section>
 </main>
-<footer><div class="container footer-row"><div class="footer-brand">GOLD DRAGON INFO</div><div data-fa="مهم نیست کسی کمکت کنه، از صفر شروع کن تا موفقیت." data-en="Start from zero and keep going until you succeed."></div><div>© <span id="year">2026</span> GOLD DRAGON</div><button id="gidAdminEntry" type="button" aria-label="Administrator access">ADMIN ACCESS</button></div></footer>
+<footer><div class="container footer-row"><div class="footer-brand">GOLD DRAGON INFO</div><div data-fa="مهم نیست کسی کمکت کنه، از صفر شروع کن تا موفقیت." data-en="Start from zero and keep going until you succeed."></div><div>© <span id="year">2026</span> GOLD DRAGON</div><button id="gidAdminEntryFooter" class="gidAdminEntryTrigger" type="button" aria-label="Administrator access">ADMIN ACCESS</button></div></footer>
 <script>
   function googleTranslateElementInit(){
     new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');
@@ -494,9 +494,9 @@
 
 <!-- GOLD_INFO_DRAGON_ADMIN_PANEL_V2_FILE_AUTH -->
 <style>
-  #gidAdminEntry{border:1px solid rgba(220,177,91,.4);background:transparent;color:#cdb477;border-radius:999px;padding:6px 11px;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.07em;cursor:pointer;opacity:.72;transition:opacity .2s,border-color .2s}
-  #gidAdminEntry:hover{opacity:1;border-color:rgba(220,177,91,.85)}
-  .footer-row #gidAdminEntry{margin-inline-start:auto}
+  #gidAdminEntry,#gidAdminEntryFooter{border:1px solid rgba(220,177,91,.4);background:transparent;color:#cdb477;border-radius:999px;padding:6px 11px;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.07em;cursor:pointer;opacity:.72;transition:opacity .2s,border-color .2s}
+  #gidAdminEntry:hover,#gidAdminEntryFooter:hover{opacity:1;border-color:rgba(220,177,91,.85)}
+  .footer-row #gidAdminEntryFooter{margin-inline-start:auto}
   #gidAdminPanel[hidden],#gidAdminDock[hidden]{display:none!important}
   #gidAdminDock{position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;max-width:900px;margin:auto;padding:10px 12px;background:rgba(17,24,39,.97);border:1px solid rgba(220,177,91,.55);border-radius:15px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(10px);color:#f7f4ed}
   #gidAdminDock #gidAdminEditor{display:block}
@@ -520,7 +520,7 @@
   #gidAdminCard .gidAdminActions{display:flex;gap:8px;flex-wrap:wrap}
   body.gid-admin-editing main{outline:2px dashed rgba(214,173,99,.8);outline-offset:-5px;cursor:text}
   body.gid-admin-editing main :focus{outline:1px dashed #d6ad63}
-  @media(max-width:600px){#gidAdminEntry{padding:7px 10px}#gidAdminCard{padding:16px}}
+  @media(max-width:600px){#gidAdminEntry,#gidAdminEntryFooter{padding:7px 10px}#gidAdminCard{padding:16px}}
 </style>
 <button id="gidAdminEntry" type="button" aria-label="Open administrator panel">ADMIN</button>
 <div id="gidAdminPanel" hidden>
@@ -736,6 +736,7 @@
     status('Choose your private administrator file to unlock the panel.');
     $('gidAdminFile').focus();
   });
+  $('gidAdminEntryFooter').addEventListener('click',()=>$('gidAdminEntry').click());
   $('gidAdminClose').addEventListener('click',closeAdminDialog);
   panel.addEventListener('click',event=>{if(event.target===panel)closeAdminDialog();});
   panel.addEventListener('keydown',event=>{
