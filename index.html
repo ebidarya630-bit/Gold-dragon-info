@@ -33,7 +33,12 @@
     "subjectOf":{"@type":"WebSite","name":"GOLD DRAGON INFO","url":"https://ebidarya630-bit.github.io/Gold-dragon-info/"}
   }
   </script>
+  <script>
+    try{if(localStorage.getItem('gd-color-palette')==='emerald')document.documentElement.classList.add('gd-emerald')}catch(error){}
+  </script>
   <style>
+    :root.gd-emerald{--gold:#56cbb3;--gold2:#a4f0df;--line:rgba(86,203,179,.24)}
+    :root.gd-emerald ::selection{background:#56cbb3;color:#071411}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:10px 16px;border-radius:8px;background:var(--gold);color:#111;font-weight:700;transform:translateY(-160%);transition:transform .18s}
     .skip-link:focus{transform:translateY(0);outline:3px solid var(--white);outline-offset:3px}
@@ -54,6 +59,9 @@
     .nav-links{display:flex;align-items:center;gap:23px;color:#c5c0b5;font-size:13px}
     .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--gold2)}
     .nav-actions{display:flex;align-items:center;gap:10px}
+    .palette-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:999px;background:#12110e;color:var(--gold2);cursor:pointer;font-size:19px;line-height:1;display:grid;place-items:center;transition:transform .2s,border-color .2s,color .2s}
+    .palette-btn:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold)}
+    .palette-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
     .lang-btn,.menu-btn{border:1px solid var(--line);background:#12110e;color:var(--gold2);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:700}.language-select{border:1px solid var(--line);background:#12110e;color:var(--gold2);border-radius:999px;padding:9px 12px;max-width:155px;font:700 12px "DM Sans","Vazirmatn",sans-serif;cursor:pointer}.goog-te-banner-frame,.goog-te-gadget,.skiptranslate{display:none!important}body{top:0!important}#google_translate_element{display:none!important}
     .menu-btn{display:none;width:40px;height:40px;padding:0;font-size:18px}
     .hero{min-height:690px;display:grid;align-items:center;position:relative;padding:92px 0 105px}
@@ -133,7 +141,7 @@
     </nav>
     <div class="nav-actions"><label class="sr-only" for="languageSelect">Choose language</label><select class="language-select" id="languageSelect" aria-label="Choose language">
       <option value="en" selected>English</option><option value="fa">فارسی</option><option value="ru">Русский</option><option value="tg">Тоҷикӣ</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="bn">বাংলা</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option>
-    </select><button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
+    </select><button class="palette-btn" id="paletteToggle" type="button" aria-label="Switch to emerald accent palette" aria-pressed="false" title="Color palette">✧</button><button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
   </div>
 </header>
 <main id="main-content" tabindex="-1">
@@ -489,6 +497,27 @@
     document.querySelectorAll('[data-fa][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-en')});
     document.querySelector('meta[name="description"]').content='GOLD DRAGON INFO — official information about GOLD DRAGON, its identity, journey, technology interests, projects, creative initiatives and long-term vision.';
     applyLanguage('en');
+  })();
+</script>
+<script>
+  (function(){
+    const button=document.getElementById('paletteToggle');
+    if(!button)return;
+    const root=document.documentElement;
+    function applyPalette(emerald,save){
+      root.classList.toggle('gd-emerald',emerald);
+      button.setAttribute('aria-pressed',String(emerald));
+      button.setAttribute('aria-label',emerald?'Switch to gold accent palette':'Switch to emerald accent palette');
+      button.title=emerald?'Emerald palette':'Gold palette';
+      button.textContent=emerald?'◆':'✧';
+      const themeColor=document.querySelector('meta[name="theme-color"]');
+      if(themeColor)themeColor.content=emerald?'#071411':'#090909';
+      if(save){try{localStorage.setItem('gd-color-palette',emerald?'emerald':'gold')}catch(error){}}
+    }
+    let saved='gold';
+    try{saved=localStorage.getItem('gd-color-palette')||'gold'}catch(error){}
+    applyPalette(saved==='emerald',false);
+    button.addEventListener('click',()=>applyPalette(!root.classList.contains('gd-emerald'),true));
   })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
